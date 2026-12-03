@@ -1,0 +1,11 @@
+{
+  "id": "/",
+  "name": "Grind",
+  "short_name": "Grind",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080908",
+  "theme_color": "#080908",
+  "icons": [{"src":"/grind.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

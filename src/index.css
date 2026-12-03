@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+@import 'tailwindcss';
+
+@layer base {
+  .grind { font-family: Inter, sans-serif; --bg:#fff; --surface:#f6f8f4; --ink:#151813; --muted:#52584e; --line:#d6dad1; --glass:#ffffffe8; color-scheme:light; }
+  button {cursor:pointer}
+  .glass-surface {
+    border: 1px solid #dbe4d9;
+    background: linear-gradient(145deg, #fff, #f3f6f2);
+    box-shadow: inset 0 1px 0 #fff, 0 8px 28px #253b2710, 0 2px 5px #253b2709;
+  }
+  @supports (backdrop-filter: blur(12px)) {
+    .glass-surface {
+      background: linear-gradient(145deg, #ffffffef, #f3f6f2db);
+      backdrop-filter: blur(18px) saturate(1.25);
+    }
+  }
+  .greeting-surface { background: radial-gradient(ellipse at 90% 0%, #e0eddf 0%, transparent 65%), linear-gradient(135deg,#fff,#f5f8f3); }
+  .storage-entry,.greeting-word { animation: soft-arrival .32s cubic-bezier(.2,.8,.2,1) both; }
+  .splash { animation: reveal 1.48s both; }
+  .splash-mark { animation: mark-arrival .42s cubic-bezier(.22,.85,.23,1) both; }
+  .splash-line { animation: soft-arrival .38s .16s cubic-bezier(.2,.8,.2,1) both; }
+  .splash-emphasis { animation: soft-arrival .36s .32s cubic-bezier(.2,.8,.2,1) both; }
+  .splash-progress { transform-origin: left; animation: splash-fill 1.23s linear both; }
+  .ticker-window { overflow:hidden; mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent); }
+  .ticker-track { display:flex; width:max-content; animation:campus-drift 34s linear infinite; }
+  .ticker-set { display:flex; flex:none; min-width:1120px; align-items:center; justify-content:space-around; gap:16px; padding:12px 16px; }
+  .ticker-window:hover .ticker-track { animation-play-state:paused; }
+  .ticker-window:has(:focus-visible) { mask-image:none; }
+  .ticker-window:has(:focus-visible) .ticker-track { display:block; width:100%; animation:none; }
+  .ticker-window:has(:focus-visible) .ticker-set { min-width:0; flex-wrap:wrap; justify-content:center; }
+  .ticker-window:has(:focus-visible) .ticker-copy { display:none; }
+  @media (min-width:640px) {
+    .mobile-glass { background:none; border-color:transparent; box-shadow:none; backdrop-filter:none; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .ticker-copy { display:none; }
+    .ticker-window { mask-image:none; }
+    .ticker-track { display:block; width:100%; animation:none; }
+    .ticker-set { min-width:0; flex-wrap:wrap; justify-content:center; }
+    .ticker-track { animation: none !important; }
+  }
+  @keyframes campus-drift { from { transform:translateX(-50%); } to { transform:translateX(0); } }
+  @keyframes mark-arrival { from { opacity:0; transform:scale(.76) rotate(-9deg); } to { opacity:1; transform:scale(1); } }
+  @keyframes soft-arrival { from { opacity:0; translate:0 6px; } to { opacity:1; translate:0 0; } }
+  @keyframes splash-fill { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+  .phone-stage { background: radial-gradient(ellipse at 48% 28%,#fff 12%,#f6f8f5 60%,#e8eee8); }
+  .device {
+    box-shadow: inset 0 0 0 1px #ecf0ed, 2px 3px 0 #858e87, 12px 18px 23px #263c2c35;
+    transition: transform .5s cubic-bezier(.24,.78,.26,1);
+  }
+  .device-0 { margin-right:-23px; transform:translateY(16px) rotate(-9deg); }
+  .device-1 { z-index:1; transform:translateY(-6px); }
+  .device-2 { margin-left:-23px; transform:translateY(16px) rotate(9deg); }
+  @media (max-width:380px) {
+    .phone-stage figcaption button { padding-inline:9px; }
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion:no-preference) {
+      .device-0,.device-2 { animation: phone-rise linear both; animation-timeline:view(); animation-range:entry 0% cover 42%; }
+      @keyframes phone-rise { from { translate:0 36px; } to { translate:0 0; } }
+    }
+  }
+  @keyframes reveal {0%,87%{opacity:1} 100%{opacity:0}}
+  @media print {
+    .grind { background:white!important; color:black!important; --muted:#333; --surface:white; --glass:white; --line:#ddd; }
+    .grind header,.grind footer,.grind button {display:none!important}
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
