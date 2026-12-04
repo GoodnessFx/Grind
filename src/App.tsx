@@ -3,6 +3,7 @@ import { APP_NAME, APP_URL } from './config'
 import Workspace, { type Activity } from './Workspace'
 import PhonePreview from './PhonePreview'
 import { CampusTicker, Splash } from './Arrival'
+import AIWidget from './AIWidget'
 
 const campuses = ['Oduduwa University', 'OAU', 'ABU Zaria', 'UNILORIN', 'FUTA', 'EKSU', 'Covenant', 'UNILAG']
 const modes = ['Market', 'Work', 'Learn']
@@ -88,6 +89,8 @@ export default function App() {
     </main>}
     <footer className="border-t border-[var(--line)] bg-[#fafbf9]"><div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 px-5 pt-5 pb-24 sm:pb-5 md:px-12"><div className="flex items-center gap-2">{brand}</div><nav aria-label="Footer" className="flex flex-wrap gap-x-5 text-sm text-[var(--muted)]"><button className="min-h-11 hover:underline" onClick={()=>go('about')}>About</button><button className="min-h-11 hover:underline" onClick={()=>setCookies(true)}>Cookies &amp; storage</button><button className="min-h-11 hover:underline" onClick={()=>{go('engine');setSupport(true)}}>Have something to offer? Talk to us.</button></nav></div></footer>
     {view!=='engine'&&!(cookies&&!splash)&&<button className={`${button} glass-surface fixed right-5 bottom-20 z-10 sm:bottom-5`} onClick={()=>{go('engine');setSupport(true);setSupportKey(k=>k+1)}}>Ask Grind</button>}
+
+<AIWidget />
 
 {cookies&&!splash&&<aside aria-labelledby="storage-heading" className="glass-surface storage-entry fixed inset-x-4 bottom-20 z-30 max-h-[60dvh] overflow-y-auto rounded-[24px] p-5 sm:right-6 sm:bottom-6 sm:left-auto sm:w-[420px]"><h2 id="storage-heading" className="font-bold">Cookies and browser storage</h2><p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Grind uses browser storage to remember your profile and preview activity on this device. This preview doesn’t set advertising or analytics cookies.</p><button className={`${primary} mt-4`} onClick={dismissCookies}>Got it</button></aside>}
   </div>
