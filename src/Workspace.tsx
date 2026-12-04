@@ -36,16 +36,6 @@ const muted='text-sm leading-relaxed text-[var(--muted)]'
 const categoryBtn='inline-flex items-center gap-2 rounded-full px-2'
 const eligible = (item:Item) => item.price >= 5000 && !['Gig','Job'].includes(item.category)
 
-// Category filter state
-const [filterCategory, setFilterCategory] = useState<'All'|'Food'|'Services'|'Books'|'Tech'|'Gig'|'Job'>('All')
-const [searchQuery, setSearchQuery] = useState('')
-
-// Filtered items
-const filteredItems = items.filter(item => {
-  const categoryMatch = filterCategory === 'All' || item.category === filterCategory
-  const searchMatch = item.title.toLowerCase().includes(searchQuery.toLowerCase())
-  return categoryMatch && searchMatch
-})
 const dateLabel = (date:number) => new Date(date).toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'})
 // Seller-approved plans only. No credit is issued or collected in the preview.
 const planFor = (price:number,parts:number,start:number) => Array.from({length:parts},(_,i)=>{
