@@ -7,7 +7,15 @@ const Input = 'min-h-12 w-full rounded-xl border border-[var(--line)] bg-transpa
 const Muted = 'text-sm leading-relaxed text-[var(--muted)]'
 const Primary = 'border-[#214c30] bg-[#214c30] text-white hover:bg-[#316044]'
 
-function AIWidget() {
+const kbEntries = [
+  { question: 'how do I get started', answer: 'Create your profile, pick a campus, and start browsing gigs or courses.' },
+  { question: 'how do I earn money', answer: 'Complete gigs and courses listed under the Market or Work modes.' },
+  { question: 'how does verification work', answer: 'Verified badges are shown for trusted profiles.' },
+  { question: 'can I print my profile', answer: 'Yes, use the Print or save PDF button on your profile page.' },
+  { question: 'what is grind', answer: 'Grind is a student work and learning platform connecting you with gigs and courses.' },
+]
+
+export default function AIWidget() {
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState<AIMessage[]>([])
   const [input, setInput] = useState('')
@@ -83,3 +91,35 @@ function AIWidget() {
       }, 300)
     }
   }
+
+  return (
+    <div className="fixed bottom-5 right-5 z-50">
+      <button className={AIButton} onClick={() => setOpen((o) => !o)}>
+        {open ? 'Close' : 'Ask Grind'}
+      </button>
+      {open && (
+        <div className={ChatPanel}>
+          <h3 className="font-bold mb-4">Grind Assistant</h3>
+          <div className="h-64 overflow-y-auto mb-4 space-y-2 text-sm">
+            {messages.map((m) => (
+              <div key={m.id} className={`p-2 rounded ${m.from === 'user' ? 'bg-[#214c30] text-white' : 'bg-[#f0f4f0] text-black'}`}>
+                {m.text}
+              </div>
+            ))}
+          </div>
+          <div className="flex gap-2">
+            <input
+              className={Input}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Type a message..."
+            />
+            <button className={Primary} onClick={sendMessage} disabled={!canSend}>
+              Send
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

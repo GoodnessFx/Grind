@@ -3,6 +3,7 @@ import { APP_NAME, APP_URL } from './config'
 import Workspace, { type Activity } from './Workspace'
 import PhonePreview from './PhonePreview'
 import { CampusTicker, Splash } from './Arrival'
+import AIWidget from './AIWidget'
 
 const campuses = ['Oduduwa University', 'OAU', 'ABU Zaria', 'UNILORIN', 'FUTA', 'EKSU', 'Covenant', 'UNILAG']
 const modes = ['Market', 'Work', 'Learn']
