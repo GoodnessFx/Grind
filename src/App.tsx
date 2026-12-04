@@ -43,7 +43,7 @@ export default function App() {
       <button className="flex min-h-11 items-center gap-2" aria-label="Grind home" onClick={()=>go('landing')}>{brand}</button>
       <nav aria-label="Main navigation" className="glass-surface mobile-glass fixed inset-x-5 bottom-4 z-20 flex justify-center gap-1 rounded-full px-2 sm:static">{modes.map(item=><button key={item} className="min-h-11 rounded-full px-3 text-sm text-[var(--muted)] hover:text-[var(--ink)] aria-pressed:bg-[#e8f0e7] aria-pressed:font-semibold" aria-pressed={view==='engine'&&mode===item} onClick={()=>{setMode(item);go('engine')}}>{item}</button>)}<button className="min-h-11 px-3 text-sm text-[var(--muted)]" onClick={()=>go('about')}>About</button></nav>
       <div className="flex items-center gap-2"><button className={primary} onClick={profile.name?()=>go('profile'):signup}>{profile.name?'My profile':'Get started'} <span aria-hidden="true">↗</span></button></div>
-    </div></header>
+    </div>
     {view==='landing'? <>
       <main className="mx-auto max-w-[1280px] px-5 md:px-12">
         <section className="grid items-center gap-10 py-12 lg:grid-cols-[1.1fr_1fr] lg:py-[72px]">
@@ -80,6 +80,7 @@ export default function App() {
           <div className="my-6 grid grid-cols-2 gap-3 md:grid-cols-4">{[['Completed demo gigs',proof.filter(a=>a.kind==='Gig').length],['Sales made',0],['Sample lessons finished',proof.filter(a=>a.kind==='Course').length],['Demo ratings',proof.filter(a=>a.status==='Rated').length]].map(([label,count])=><div className={`${panel} p-3`} key={label}><strong className="block text-2xl">{count}</strong><span className="text-sm">{label}</span></div>)}</div>
           <h2 className="text-xl font-bold">Work timeline</h2>{proof.length?<ul className="mt-2 list-inside list-disc">{proof.map(a=><li key={a.id}>{a.title} · {a.status}</li>)}</ul>:<p className="mt-2 text-[var(--muted)]">No work recorded yet. {quote}</p>}
           <p className="mt-4 break-all text-sm text-[var(--muted)]">Future public link: {APP_URL}/{username || 'username'} (not published)</p><div className="mt-6 flex flex-wrap gap-2"><button className={primary} onClick={()=>go('edit')}>Edit profile</button><button className={button} onClick={()=>window.print()}>Print or save PDF</button>{install&&<button className={button} onClick={()=>{void install.prompt();setInstall(null)}}>Install Grind</button>}</div>
+        </div>
         </>}
         {view==='campus'&&<><p className="mt-5 text-[var(--muted)]">{campus==='OAU'||campus===campuses[0]?'One of the first two Grind campuses. Browse sample listings and work.':'Part of the Grind campus vision. Sample content is available for Oduduwa University and OAU.'} Live member and earnings totals are not connected.</p><button className={`${primary} mt-5`} onClick={()=>{setMode('Market');go('engine')}}>Browse campus market</button></>}
         <p role="status" className="mt-3 text-sm text-[var(--muted)]">{notice}</p>
