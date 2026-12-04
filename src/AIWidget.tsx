@@ -22,11 +22,9 @@ export default function AIWidget() {
   const [rateLimit, setRateLimit] = useState(0)
 
   useEffect(() => {
-    const limit = rateLimit - Date.now()
-    if (limit > 0) {
-      setTimeout(() => setRateLimit(0), limit)
-    } else {
-      setRateLimit(Date.now() + 1500)
+    if (rateLimit > Date.now()) {
+      const timer = setTimeout(() => setRateLimit(0), rateLimit - Date.now())
+      return () => clearTimeout(timer)
     }
   }, [rateLimit])
 
