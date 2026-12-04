@@ -39,7 +39,7 @@ export default function App() {
   const brand=<><img src="/grind.svg" width="28" height="28" alt="" className="rounded-lg"/><span className="text-[28px] font-bold tracking-[-.07em]">{APP_NAME.toLowerCase()}</span></>
   return <div className="grind min-h-screen bg-[var(--bg)] text-[var(--ink)]">
     {splash && <Splash quote={quote}/>}
-    <header className="border-b border-[var(--line)]"><div className="mx-auto max-w-[1400px] px-5 py-4 flex items-center justify-between"><div className="flex items-center gap-3"><brand /></div><div className="text-sm text-[var(--muted)]">Grind · {campus}</div></div></header>to flex min-h-[76px] max-w-[1280px] items-center justify-between gap-3 px-5 md:px-12">
+    <header className="border-b border-[var(--line)]"><div className="mx-auto max-w-[1400px] px-5 py-4 flex items-center justify-between"><div className="flex items-center gap-3">{brand}</div><div className="text-sm text-[var(--muted)]">Grind · {campus}</div></div></header>to flex min-h-[76px] max-w-[1280px] items-center justify-between gap-3 px-5 md:px-12">
       <button className="flex min-h-11 items-center gap-2" aria-label="Grind home" onClick={()=>go('landing')}>{brand}</button>
       <nav aria-label="Main navigation" className="glass-surface mobile-glass fixed inset-x-5 bottom-4 z-20 flex justify-center gap-1 rounded-full px-2 sm:static">{modes.map(item=><button key={item} className="min-h-11 rounded-full px-3 text-sm text-[var(--muted)] hover:text-[var(--ink)] aria-pressed:bg-[#e8f0e7] aria-pressed:font-semibold" aria-pressed={view==='engine'&&mode===item} onClick={()=>{setMode(item);go('engine')}}>{item}</button>)}<button className="min-h-11 px-3 text-sm text-[var(--muted)]" onClick={()=>go('about')}>About</button></nav>
       <div className="flex items-center gap-2"><button className={primary} onClick={profile.name?()=>go('profile'):signup}>{profile.name?'My profile':'Get started'} <span aria-hidden="true">↗</span></button></div>
@@ -72,7 +72,7 @@ export default function App() {
           <div className="mt-5 flex items-center gap-4 rounded-xl border border-[var(--line)] bg-[var(--glass)] p-4 backdrop-blur-xl"><div className="relative grid size-16 shrink-0 place-items-center overflow-hidden rounded-full bg-[#e6efe4] text-xl font-bold">{profile.name.slice(0,1)}{profile.photo&&<img className="absolute inset-0 size-full object-cover" src={profile.photo} alt="" onError={e=>{e.currentTarget.style.display='none'}}/>}</div>
             <div>
               <p className="font-semibold">{profile.name}</p>
-              <p className="text-[var(--muted)] small">@{{username || 'username'}}</p>
+              <p className="text-[var(--muted)] small">@{username || 'username'}</p>
             </div>
             {profile.verified && <span className="inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium bg-[#e6efe4] text-[#334134]">Verified</span>}
             <p className="text-[var(--muted)] mt-1">{profile.campus} · {profile.course} · {profile.level}</p>
@@ -88,7 +88,7 @@ export default function App() {
     <footer className="border-t border-[var(--line)] bg-[#fafbf9]"><div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 px-5 pt-5 pb-24 sm:pb-5 md:px-12"><div className="flex items-center gap-2">{brand}</div><nav aria-label="Footer" className="flex flex-wrap gap-x-5 text-sm text-[var(--muted)]"><button className="min-h-11 hover:underline" onClick={()=>go('about')}>About</button><button className="min-h-11 hover:underline" onClick={()=>setCookies(true)}>Cookies &amp; storage</button><button className="min-h-11 hover:underline" onClick={()=>{go('engine');setSupport(true)}}>Have something to offer? Talk to us.</button></nav></div></footer>
     {view!=='engine'&&!(cookies&&!splash)&&<button className={`${button} glass-surface fixed right-5 bottom-20 z-10 sm:bottom-5`} onClick={()=>{go('engine');setSupport(true);setSupportKey(k=>k+1)}}>Ask Grind</button>}
 
-{AIWidget}
+<AIWidget />
     {cookies&&!splash&&<aside aria-labelledby="storage-heading" className="glass-surface storage-entry fixed inset-x-4 bottom-20 z-30 max-h-[60dvh] overflow-y-auto rounded-[24px] p-5 sm:right-6 sm:bottom-6 sm:left-auto sm:w-[420px]"><h2 id="storage-heading" className="font-bold">Cookies and browser storage</h2><p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Grind uses browser storage to remember your profile and preview activity on this device. This preview doesn’t set advertising or analytics cookies.</p><button className={`${primary} mt-4`} onClick={dismissCookies}>Got it</button></aside>}
   </div>
 }
