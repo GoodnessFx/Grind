@@ -91,7 +91,7 @@ export default function AIWidget() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-50">
+    <div className="grind-assistant fixed right-5 bottom-20 z-50 sm:bottom-5">
       <button className={AIButton} onClick={() => setOpen((o) => !o)}>
         {open ? 'Close' : 'Ask Grind'}
       </button>

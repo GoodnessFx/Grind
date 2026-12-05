@@ -1,5 +1,9 @@
 {
+  "title": "Grind",
   "description": "A marketplace, gig platform, and learning community for Nigerian university students to earn, build skills, and turn completed work into a trusted public profile.",
+  "icons": {
+    "icon": "/grind.svg"
+  },
   "robots": {
     "index": false
   },

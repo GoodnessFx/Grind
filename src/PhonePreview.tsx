@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 
 const screens = [
   {label:'Market', title:'Find it nearby.', detail:'From people on your campus.', cards:[['Knotless braids','₦8,500'],['Jollof and chicken','₦3,500']]},
-  {label:'Your home', title:'Ẹ káàbọ̀, Dara!', detail:'Here’s what’s happening at OAU.', cards:[['Pay small small','View your plan'],['Your work record','2 gigs completed']]},
-  {label:'Work', title:'Make it count.', detail:'Get paid for what you do well.', cards:[['Design a campus flyer','₦12,000'],['Tutor a student','₦8,000']]},
+  {label:'Nearby', title:'Find your people.', detail:'Your campus, a little closer.', cards:[['Campus map','Find familiar spots'],['Your avatar','Choose your look']]},
+  {label:'Lock in', title:'Make it count.', detail:'Small steps. Real momentum.', cards:[['Build a portfolio','10 min · Start small'],['Find your focus','Go at your pace']]},
 ]
 function LightField(){
   const canvas=useRef<HTMLCanvasElement>(null)
@@ -56,10 +56,10 @@ function LightField(){
 export default function PhonePreview(){
   const [active,setActive]=useState(1)
   const ordered=[(active+2)%3,active,(active+1)%3]
-  return <figure aria-label="Grind on mobile" className="phone-stage glass-surface relative isolate flex min-h-[435px] items-center justify-center overflow-hidden rounded-[32px] sm:min-h-[510px]">
+  return <figure aria-label="Grind on mobile" className="phone-stage glass-surface relative isolate flex min-h-[435px] flex-col items-center justify-center overflow-hidden rounded-[32px] sm:min-h-[510px]">
     <LightField/>
     <div aria-hidden="true" className="pointer-events-none absolute inset-x-[12%] bottom-[13%] h-[24%] rounded-full bg-[#b8c9ba]/40 blur-3xl"/>
-    <div className="relative flex w-full justify-center pb-7">
+    <div className="relative flex w-full flex-1 items-center justify-center">
       {ordered.map((screen,i)=>{const s=screens[screen];return <div key={s.label} aria-hidden={i!==1||undefined} className={`device device-${i} relative h-[328px] w-[162px] shrink-0 rounded-[28px] border-[5px] border-[#181b19] bg-white p-2.5 ring-1 ring-[#666e68] sm:h-[385px] sm:w-[184px] sm:p-3`}>
         <div className="flex items-center justify-between text-xs font-semibold"><span>9:41</span><span className="absolute left-1/2 top-2 h-3 w-12 -translate-x-1/2 rounded-full bg-[#141815]"/><span>▰</span></div>
         <p className="mt-5 text-xs font-bold text-[#315339]">{s.label}</p><p className="mt-2 text-[22px] leading-tight font-bold tracking-tight">{s.title}</p><p className="mt-1 text-xs text-[#465647]">{s.detail}</p>
@@ -67,6 +67,6 @@ export default function PhonePreview(){
         <span className="absolute bottom-1.5 left-1/2 h-1 w-14 -translate-x-1/2 rounded-full bg-[#181b19]"/>
       </div>})}
     </div>
-    <figcaption className="glass-surface absolute bottom-4 z-10 flex max-w-[calc(100%-24px)] gap-1 rounded-full p-1" aria-label="Explore phone screens">{screens.map((screen,i)=><button key={screen.label} type="button" className="min-h-11 whitespace-nowrap rounded-full px-3 text-sm font-semibold text-[#36483a] hover:bg-white aria-pressed:bg-[#23382a] aria-pressed:text-white" aria-pressed={active===i} onClick={()=>setActive(i)}>{screen.label}</button>)}</figcaption>
+    <figcaption className="glass-surface relative z-10 mx-auto mb-4 flex max-w-[calc(100%-24px)] gap-1 rounded-full p-1" aria-label="Explore phone screens">{screens.map((screen,i)=><button key={screen.label} type="button" className="min-h-11 whitespace-nowrap rounded-full px-3 text-sm font-semibold text-[#36483a] hover:bg-white aria-pressed:bg-[#23382a] aria-pressed:text-white" aria-pressed={active===i} onClick={()=>setActive(i)}>{screen.label}</button>)}</figcaption>
   </figure>
 }

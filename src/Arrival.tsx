@@ -31,7 +31,7 @@ export function Greeting({name}:{name:string}){
 export function CampusTicker({campuses,open}:{campuses:string[];open:(name:string)=>void}){
   return <section className="border-y border-[var(--line)] bg-[#fafbf9] py-5" aria-label="Universities">
     <div className="mx-auto max-w-[1120px] px-5 text-center">
-      <p className="text-sm font-semibold text-[#455345]">Students grinding at</p>
+      <p className="text-sm font-semibold text-[#455345]">Choose your campus</p>
     </div>
     <div className="ticker-window mx-auto max-w-[1120px]" style={{overflowX: 'auto', overflowY: 'hidden'}}>
       <div className="ticker-track" style={{display: 'flex', width: 'max-content', animation: 'campus-drift 34s linear infinite'}}>
@@ -44,12 +44,24 @@ export function CampusTicker({campuses,open}:{campuses:string[];open:(name:strin
 }
 
 export function Splash({quote}:{quote:string}){
-  const end='Grind is the evidence.'
-  return <div aria-hidden="true" className="splash pointer-events-none fixed inset-0 z-50 grid place-items-center bg-[radial-gradient(ellipse_at_50%_44%,#e8f0e6,#fff_68%)] px-5 text-[#17271c]">
-    <div className="w-full max-w-xl text-center">
-      <div className="splash-mark glass-surface mx-auto grid size-[70px] place-items-center rounded-[22px]"><img src="/grind.svg" className="rounded-xl" alt="" width="44" height="44"/></div>
-      <p className="splash-line mt-6 text-2xl leading-[1.15] font-bold tracking-[-.05em] sm:text-4xl">{quote.slice(0,-end.length).trim()} <span className="splash-emphasis mt-2 block text-[#315b3e]">{end}</span></p>
-      <div className="mx-auto mt-7 h-0.5 w-24 overflow-hidden rounded-full bg-[#d9e4d7]"><div className="splash-progress h-full bg-[#315b3e]"/></div>
+  return <div aria-hidden="true" className="splash pointer-events-none fixed inset-0 z-50 overflow-hidden bg-[#073f32] text-white">
+    <div className="splash-cloud splash-cloud-one absolute left-[-6%] top-[15%] h-16 w-40 rounded-full bg-[#d7eee3]/80 blur-[1px]"/>
+    <div className="splash-cloud splash-cloud-two absolute right-[-4%] top-[29%] h-12 w-32 rounded-full bg-[#d7eee3]/55"/>
+    <div className="splash-cloud splash-cloud-three absolute left-[14%] top-[43%] h-8 w-24 rounded-full bg-[#d7eee3]/45"/>
+    <div className="splash-hill absolute inset-x-[-15%] bottom-[5%] h-[27%] rounded-[50%_50%_0_0] bg-[#08764f]"/>
+    <div className="splash-hill splash-hill-back absolute inset-x-[-10%] bottom-[13%] h-[20%] rounded-[50%_50%_0_0] bg-[#0b5b43]"/>
+    <svg aria-hidden="true" className="splash-land absolute inset-x-0 bottom-0 h-[25%] w-full" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
+      <path d="M0 178q120-70 240 0t240 0 240 0 240 0 240 0v82H0z" fill="#13a66b"/>
+      <path d="M0 224h1200v36H0z" fill="#073f32"/>
+      <path d="M0 236h1200" stroke="#bcead4" strokeWidth="4" strokeDasharray="2 16" opacity=".8"/>
+      {[90,270,515,790,1050].map((x,i)=><g key={x} transform={`translate(${x} ${150+(i%2)*18})`} fill={i%2?'#20ba79':'#39c987'}><circle r="37" cy="12"/><circle r="27" cx="-25" cy="25"/><circle r="29" cx="25" cy="24"/><path d="M-5 38h10v32H-5z" fill="#6a482f"/></g>)}
+      <g className="splash-rider" transform="translate(590 186)" fill="none" stroke="#f8d442" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"><circle cx="-24" cy="37" r="15" stroke="#112c24"/><circle cx="29" cy="37" r="15" stroke="#112c24"/><path d="M-22 35h34l-14-23h24l10 23M-3 9l8-13 12 4M-7 12l-13 9 12 10" /><path d="M-9 12l15 2 7 11H-4z" fill="#f3ce31" stroke="#f3ce31"/><circle cx="1" cy="-8" r="7" fill="#f3ce31" stroke="#f3ce31"/></g>
+    </svg>
+    <div className="splash-lockup absolute inset-x-0 top-[39%] flex -translate-y-1/2 flex-col items-center text-center">
+      <div className="splash-mark grid size-[76px] place-items-center rounded-[25px] bg-white shadow-[0_16px_46px_#052d2560]"><img src="/grind.svg" className="rounded-xl" alt="" width="48" height="48"/></div>
+      <p className="splash-line mt-5 text-4xl font-bold tracking-[-.075em] sm:text-5xl">grind</p>
+      <p className="splash-emphasis mt-3 max-w-xs text-base font-medium text-[#c8ead8] sm:text-lg">{quote}</p>
     </div>
+    <div className="splash-progress absolute inset-x-0 bottom-0 h-1 bg-[#9be9bd]"/>
   </div>
 }
