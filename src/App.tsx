@@ -73,12 +73,12 @@ export default function App() {
           <h1 className="mt-2 text-display-tight text-5xl font-bold tracking-tight sm:text-6xl">Campus finds,<br/>made easy.</h1>
           <p className="mt-4 text-xl text-[var(--muted)]">Discover gigs, jobs, books, and services from people on your campus. Everything nearby, nothing complicated.</p>
           <div className="mt-8 flex items-center gap-3"><button className={primary}>Browse market</button><button className={button}>How it works</button></div></div>
-          <div className="relative isolate">{view==='engine'&&<PhonePreview/>}</div>
+          <div className="relative isolate"><PhonePreview/></div>
         </section>
       </main>
       <section className="py-24 border-t border-[var(--line)]/50">
         <h2 className="text-display-tight text-3xl font-bold tracking-tight text-center">Why students use Grind</h2>
-        <div className="mt-10 grid gap-6 sm:grid-cols-3">{['Market','Work','Lock in'].map((m,i)=><div key={m} className={`${panel} p-8 text-center`}><div className="mx-auto grid size-14 place-items-center rounded-2xl bg-[#0071e3]/10 text-[#0071e3] mb-4"><Icon name={m==='Market'?'shopping-bag':m==='Work'?'briefcase':'sparkles'} size={20}/></div><h3 className="text-xl font-bold">{m}</h3><p className="mt-2 text-[var(--muted)]">{m==='Market'?'Buy and sell with people nearby':'Pick up gigs and build your portfolio':'Stay focused and track your progress'}</p></div>)}</div>
+        <div className="mt-10 grid gap-6 sm:grid-cols-3">{['Market','Work','Lock in'].map((m,i)=><div key={m} className={`${panel} p-8 text-center`}><div className="mx-auto grid size-14 place-items-center rounded-2xl bg-[#0071e3]/10 text-[#0071e3] mb-4"><Icon name={m==='Market'?'shopping-bag':m==='Work'?'briefcase':'sparkles'} size={20}/></div><h3 className="text-xl font-bold">{m}</h3><p className="mt-2 text-[var(--muted)]">{m==='Market'?'Buy and sell with people nearby':m==='Work'?'Pick up gigs and build your portfolio':'Stay focused and track your progress'}</p></div>)}</div>
       </section>
     </>: view==='engine'? <Workspace key={supportKey} name={profile.name} initialTab={support?'Support':'Browse'} mode={mode==='All of them'?'Market':mode} setMode={setMode} campus={profile.name?profile.campus:campus} activity={activity} save={a=>setActivity(list=>[a,...list.filter(old=>old.id!==a.id)])} profile={()=>go(profile.name?'profile':'welcome')}/>: <main className="screen-arrival mx-auto max-w-3xl px-5 py-12 md:py-20">
       <button className={button} onClick={()=>go(({intent:'welcome',signin:'intent',setup:'signin',edit:'profile'} as Record<string,string>)[view] || 'landing')}><Icon name="arrow-left" size={16}/>Back</button>

@@ -100,7 +100,7 @@ export default function AIWidget() {
           <h3 className="font-bold mb-4">Grind Assistant</h3>
           <div className="h-64 overflow-y-auto mb-4 space-y-2 text-sm">
             {messages.map((m) => (
-              <div key={m.id} className={`p-2 rounded ${m.from === 'user' ? 'bg-[#0071e3] text-white' : 'bg-white/50 text-black border border-[var(--line)]'`}>
+              <div key={m.id} className={`p-2 rounded ${m.from === 'user' ? 'bg-[#0071e3] text-white' : 'bg-white/50 text-black border border-[var(--line)]'}`}>
                 {m.text}
               </div>
             ))}
