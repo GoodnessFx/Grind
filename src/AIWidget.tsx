@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react'
 
 type AIMessage = { id: string; text: string; from: 'user' | 'ai'; timestamp: number }
-const AIButton = 'inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--line)] bg-[#214c30] text-white px-4 py-2 text-sm font-semibold hover:border-current'
-const ChatPanel = 'glass-surface rounded-2xl p-6 max-w-[340px] mt-4 w-full'
+const AIButton = 'inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--line)] bg-[#0071e3] text-white px-4 py-2 text-sm font-semibold hover:border-current'
+const ChatPanel = 'glass-surface-strong rounded-2xl p-6 max-w-[340px] mt-4 w-full'
 const Input = 'min-h-12 w-full rounded-xl border border-[var(--line)] bg-transparent px-3 py-2 text-sm'
 const Muted = 'text-sm leading-relaxed text-[var(--muted)]'
-const Primary = 'border-[#214c30] bg-[#214c30] text-white hover:bg-[#316044]'
+const Primary = 'border-[#0071e3] bg-[#0071e3] text-white hover:bg-[#0077ed]'
 
 const kbEntries = [
   { question: 'how do I get started', answer: 'Create your profile, pick a campus, and start browsing gigs or courses.' },
@@ -100,7 +100,7 @@ export default function AIWidget() {
           <h3 className="font-bold mb-4">Grind Assistant</h3>
           <div className="h-64 overflow-y-auto mb-4 space-y-2 text-sm">
             {messages.map((m) => (
-              <div key={m.id} className={`p-2 rounded ${m.from === 'user' ? 'bg-[#214c30] text-white' : 'bg-[#f0f4f0] text-black'}`}>
+              <div key={m.id} className={`p-2 rounded ${m.from === 'user' ? 'bg-[#0071e3] text-white' : 'bg-white/50 text-black border border-[var(--line)]'`}>
                 {m.text}
               </div>
             ))}

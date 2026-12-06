@@ -34,7 +34,7 @@ const markerPositions = [
 ]
 const avatars = ['🧑🏽‍🎓', '👩🏾‍🎨', '🧑🏿‍💻', '👩🏽‍🚀', '🧑🏾‍🎤', '🐈']
 const button = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[var(--line)] px-4 text-sm font-semibold text-[#20301c] transition-[color,background-color,border-color,box-shadow,transform] duration-200 hover:border-current'
-const primary = `${button} !border-[#214c30] !bg-[#214c30] !text-white`
+const primary = `${button} !border-[#0071e3] !bg-[#0071e3] !text-white`
 const muted = 'text-sm leading-relaxed text-[var(--muted)]'
 
 export default function CampusMap({ campus, onNavigate, onOpenItem, items }: {
@@ -92,7 +92,7 @@ export default function CampusMap({ campus, onNavigate, onOpenItem, items }: {
       <div className="glass-surface overflow-hidden rounded-[28px] p-5 sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-sm font-semibold text-[#315b3e]">{selectedCampus === 'All campuses' ? campus : selectedCampus}</p>
+            <p className="text-sm font-semibold text-[#0071e3]">{selectedCampus === 'All campuses' ? campus : selectedCampus}</p>
             <h1 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">Find your people</h1>
             <p className={`mt-2 max-w-xl ${muted}`}>Explore campus spots and the people who choose to be around. Your exact location stays private.</p>
           </div>
@@ -123,7 +123,7 @@ export default function CampusMap({ campus, onNavigate, onOpenItem, items }: {
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
           <p className={muted}>Campus profiles and areas are illustrative; live location sharing isn’t connected here.</p>
-          {locationEnabled && <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#315b3e]"><span className="size-2 rounded-full bg-[#277be3]"/>Location permission active on this device</span>}
+          {locationEnabled && <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#0071e3]"><span className="size-2 rounded-full bg-[#0071e3]"/>Location permission active on this device</span>}
         </div>
         {selectedPerson && <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl bg-white p-3">
           <span className="grid size-12 place-items-center rounded-full text-2xl" style={{ backgroundColor: selectedPerson.color }}>{selectedPerson.avatar}</span>
@@ -137,11 +137,11 @@ export default function CampusMap({ campus, onNavigate, onOpenItem, items }: {
           <h2 className="text-lg font-bold">Make it your map</h2>
           <p className={`mt-1 ${muted}`}>Choose an avatar that feels like you.</p>
           <div className="mt-4 flex flex-wrap gap-2">{avatars.map(option =>
-            <button key={option} className={`grid size-12 place-items-center rounded-2xl border text-2xl ${avatar === option ? 'border-[#315b3e] bg-[#edf4ea]' : 'border-[var(--line)] bg-white'}`} aria-label={`Choose ${option} avatar`} aria-pressed={avatar === option} onClick={() => chooseAvatar(option)}>{option}</button>)}</div>
+            <button key={option} className={`grid size-12 place-items-center rounded-2xl border text-2xl ${avatar === option ? 'border-[#0071e3] bg-[#0071e3]/10' : 'border-[var(--line)] bg-white'}`} aria-label={`Choose ${option} avatar`} aria-pressed={avatar === option} onClick={() => chooseAvatar(option)}>{option}</button>)}</div>
           <div className="mt-5 flex items-center gap-3 rounded-2xl bg-[#f0f5ee] p-3"><span className="grid size-12 place-items-center rounded-full bg-white text-2xl">{avatar}</span><p className="text-sm"><strong className="block">Your avatar</strong><span className="text-[var(--muted)]">Saved on this device.</span></p></div>
         </section>
         <section className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2"><div><h2 className="text-lg font-bold">Around campus</h2><p className={`mt-1 ${muted}`}>Illustrative profiles · campus areas</p></div><span className="rounded-full bg-[#edf4ea] px-3 py-1 text-xs font-semibold text-[#315b3e]">People first</span></div>
+          <div className="flex flex-wrap items-center justify-between gap-2"><div><h2 className="text-lg font-bold">Around campus</h2><p className={`mt-1 ${muted}`}>Illustrative profiles · campus areas</p></div><span className="rounded-full bg-[#0071e3]/10 px-3 py-1 text-xs font-semibold text-[#0071e3]">People first</span></div>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">{peopleHere.slice(0, 6).map(person =>
             <button key={person.name} className="flex items-center gap-3 rounded-2xl border border-[var(--line)] bg-white p-3 text-left" onClick={() => setSelectedPerson(person)}>
               <span className="grid size-12 shrink-0 place-items-center rounded-full text-2xl" style={{ backgroundColor: person.color }}>{person.avatar}</span>
@@ -155,8 +155,8 @@ export default function CampusMap({ campus, onNavigate, onOpenItem, items }: {
         <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-lg font-bold">Good things close by</h2><p className={`mt-1 ${muted}`}>Food, services, and finds around your campus.</p></div>
           <a className={button} href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(selectedCampus === 'All campuses' ? campus : selectedCampus)}`} target="_blank" rel="noreferrer">Open campus in Maps <Icon name="arrow-up-right" size={16}/></a></div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{listings.map(item =>
-          <button key={item.id} className="flex items-center gap-3 rounded-2xl border border-[var(--line)] bg-white p-3 text-left hover:border-[#63805b]" onClick={() => onOpenItem(item)}>
-            <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#edf4ea] text-[#315b3e]">{item.category === 'Food' ? <Icon name="utensils"/> : item.category === 'Services' ? <Icon name="sparkles"/> : <Icon name="book-open"/>}</span>
+          <button key={item.id} className="flex items-center gap-3 rounded-2xl border border-[var(--line)] bg-white p-3 text-left hover:border-[#0071e3]" onClick={() => onOpenItem(item)}>
+            <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#0071e3]/10 text-[#0071e3]">{item.category === 'Food' ? <Icon name="utensils"/> : item.category === 'Services' ? <Icon name="sparkles"/> : <Icon name="book-open"/>}</span>
             <span className="min-w-0 flex-1"><strong className="block truncate">{item.title}</strong><span className="block truncate text-xs text-[var(--muted)]">{item.owner} · ₦{item.price.toLocaleString('en-NG')}</span></span><Icon name="chevron-right" size={16} className="text-[var(--muted)]"/>
           </button>)}</div>
       </section>
