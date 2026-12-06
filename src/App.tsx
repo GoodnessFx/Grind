@@ -58,7 +58,7 @@ export default function App() {
   function dismissInstall(){try{localStorage.setItem('grind-install-dismissed','true')}catch{}setInstallDismissed(true);setInstallPrompt(false)}
   return <div className="grind min-h-screen bg-[var(--bg)] text-[var(--ink)] relative">
     {splash && <Splash quote={quote}/>}
-    <div className="liquid-mesh aria-hidden=\"true\"></div>
+    <div className="liquid-mesh" aria-hidden={true}></div>
     <div className="relative z-10 mx-auto flex min-h-[76px] max-w-[1280px] items-center justify-between gap-3 px-5 md:px-12">
       <button className="logo-glass min-h-11 min-w-11 flex min-w-[120px] items-center justify-center gap-2 rounded-2xl" aria-label="Grind home" onClick={()=>go('landing')}>{brand}</button>
       <nav aria-label="Main navigation" className={`glass-surface-strong mobile-glass ${view==='engine'?'fixed inset-x-5 bottom-4 z-20 flex':'hidden'} justify-center gap-1 rounded-full px-2 sm:static sm:flex`}>{modes.map(item=><button key={item} className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-medium transition-colors hover:text-[var(--ink)] aria-pressed:bg-white/40 aria-pressed:font-semibold" aria-pressed={view==='engine'&&mode===item} onClick={()=>{setMode(item);go('engine')}}><Icon name={item==='Market'?'shopping-bag':item==='Work'?'briefcase':'sparkles'} size={15}/>{item}</button>)}<button className="min-h-11 whitespace-nowrap rounded-full px-3 text-sm font-medium transition-colors hover:text-[var(--ink)]" onClick={()=>go('about')}>About</button></nav>

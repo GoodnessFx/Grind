@@ -131,6 +131,7 @@
     .ticker-window { mask-image:none; }
     .ticker-track { display:block; width:100%; animation:none; }
     .liquid-replace-2 { }
+  }
 
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
     outline: 2px solid var(--accent);
